@@ -1,0 +1,91 @@
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f8;
+    display: flex;
+}
+
+.sidebar {
+    width: 220px;
+    background-color: #2c3e50;
+    color: white;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+
+.sidebar .welcome {
+    margin-bottom: 40px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.sidebar a {
+    color: white;
+    text-decoration: none;
+    margin: 10px 0;
+    font-weight: 500;
+    display: block;
+}
+
+.sidebar a:hover {
+    text-decoration: underline;
+}
+
+.main-content {
+    flex: 1;
+    padding: 40px;
+}
+
+h1 {
+    color: #333;
+}
+
+.card {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    padding: 20px;
+    margin-top: 20px;
+}
+
+
+
+.dashboard {
+    padding: 20px;
+  }
+  
+  .summary-boxes {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+  }
+  
+  .summary-card {
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 15px;
+    width: 200px;
+    background: #f9f9f9;
+    text-align: center;
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+  }
+  
+  .sub-distribution-section table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  .sub-distribution-section th, .sub-distribution-section td {
+    border: 1px solid #ddd;
+    padding: 8px;
+  }
+  
+  .sub-distribution-section th {
+    background-color: #f2f2f2;
+  }
+  

@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Add New {{ inventory_type|capfirst }}</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="hidden" name="type" value="{{ inventory_type }}">
+    <button type="submit">Add</button>
+</form>
+
+<a href="{% url 'inventory' %}">Back to Inventory</a>
+{% endblock %}

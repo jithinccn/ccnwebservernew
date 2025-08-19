@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Select Inventory Type to Add</h2>
+<ul>
+    {% for t in types %}
+    <li><a href="{% url 'add_inventory' %}?type={{ t }}">{{ t|capfirst }}</a></li>
+    {% endfor %}
+</ul>
+{% endblock %}

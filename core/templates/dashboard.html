@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    {% load static %}
+<link rel="stylesheet" href="{% static 'dashboard.css' %}">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="welcome">Welcome, {{ user.username }}</div>
+        <a href="{% url 'dashboard' %}">Home</a>
+        <a href="{% url 'inventory' %}">Inventory</a>
+        <a href="">Ssh Login</a>
+        <a href="{% url 'show_logs' %}">Logs</a>
+        {% if user.is_superuser %}
+        <a href="{% url 'user_management' %}">User Management</a>
+        {% endif %}
+        <a href="{% url 'logout' %}">Logout</a>
+
+    </div>
+    <div class="main-content">
+        <h1>Dashboard</h1>
+        <div class="card">
+           
+<div class="dashboard">
+    <h2>Inventory Overview</h2>
+    
+    <!-- 1st Div: Total Counts -->
+    <div class="summary-boxes">
+        <div class="summary-card">
+            <h3>Total Inventory Items</h3>
+            <p>{{ total_items }}</p>
+        </div>
+
+        {% for item in device_type_counts %}
+        <div class="summary-card">
+            <h3>Total {{ item.device_type }}</h3>
+            <p>{{ item.count }}</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- 2nd Div: Items by Sub-distribution -->
+    <div class="sub-distribution-section">
+        <h3>Inventory by Sub-Distribution</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Sub-Distribution</th>
+                    <th>Device</th>
+                    <th>Device Type</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in sub_distribution_items %}
+                <tr>
+                    <td>{{ item.sub_distribution }}</td>
+                    <td>{{ item.device }}</td>
+                    <td>{{ item.device_type }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+        </div>
+    </div>
+</body>
+</html>

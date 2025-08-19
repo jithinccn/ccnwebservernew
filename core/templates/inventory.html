@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Inventory</h2>
+
+<!-- Top bar: search + add button -->
+<form method="get" action="{% url 'inventory' %}" style="display: flex; gap:10px; align-items:center; margin-bottom: 20px;">
+    <input type="text" name="search" value="{{ search_query }}" placeholder="Search inventory..." style="flex-grow:1; padding:5px; font-size: 16px;">
+    <input type="hidden" name="type" value="{{ selected_type }}">
+    <button type="submit" style="padding:6px 12px; font-size: 16px;">Search</button>
+    <a href="{% url 'add_inventory' %}" class="btn" style="padding:6px 12px; background:#007BFF; color:white; text-decoration:none; border-radius:4px; font-size: 16px;">Add Inventory</a>
+</form>
+
+<form method="get" action="{% url 'export_inventory_excel' %}" style="margin-bottom: 20px; display:flex; gap:10px; align-items:center;">
+    <input type="hidden" name="inventory_type" value="{{ selected_type }}">
+    <input type="hidden" name="q" value="{{ search_query }}">
+
+    <label>
+        <input type="radio" name="download_choice" value="all" checked> Download All Types (separate sheets)
+    </label>
+
+    <label>
+        <input type="radio" name="download_choice" value="specific"> Download Selected Type (all items)
+    </label>
+
+    <button type="submit" style="padding:6px 12px;">Download Excel</button>
+</form>
+
+<!-- Inventory types menu -->
+<div style="margin-bottom: 20px;">
+    {% for type in inventory_types %}
+        {% if type == selected_type %}
+            <strong style="margin-right: 15px; padding:8px 15px; background:#007BFF; color:white; border-radius:5px; cursor:default; font-size: 18px;">{{ type|capfirst }}</strong>
+        {% else %}
+            <a href="?type={{ type }}" style="margin-right: 15px; padding:8px 15px; background:#f0f0f0; border-radius:5px; text-decoration:none; color:#333; font-size: 18px;">
+                {{ type|capfirst }}
+            </a>
+        {% endif %}
+    {% endfor %}
+</div>
+
+<!-- List of inventory items for selected type -->
+<ul style="list-style-type:none; padding-left:0; margin-bottom:20px;">
+    {% for item in items %}
+        <li style="margin-bottom: 6px;">
+            <a href="?type={{ selected_type }}&item_id={{ item.id }}&search={{ search_query }}" 
+               style="text-decoration:none; color:#007BFF; font-size:16px;">
+                {{ item.device_model }}{% if item.vendor %} ({{ item.vendor }}){% endif %}
+            </a>
+        </li>
+    {% empty %}
+        <li>No items found for {{ selected_type|capfirst }}.</li>
+    {% endfor %}
+</ul>
+
+<!-- Selected item details -->
+<div style="border: 1px solid #ccc; padding: 15px; font-size: 16px;">
+    {% if selected_item %}
+    <h3>Details for {{ selected_item.device_model }}</h3>
+    <table>
+        <tr><th style="text-align: left; padding-right: 10px;">Device Model:</th><td>{{ selected_item.device_model }}</td></tr>
+        <tr><th style="text-align: left; padding-right: 10px;">Type:</th><td>{{ selected_item.device_type|default:selected_type|capfirst }}</td></tr>
+        <tr><th style="text-align: left; padding-right: 10px;">Vendor:</th><td>{{ selected_item.vendor }}</td></tr>
+        <tr><th style="text-align: left; padding-right: 10px;">Serial No:</th><td>{{ selected_item.serial_no|default:"N/A" }}</td></tr>
+        <tr><th style="text-align: left; padding-right: 10px;">Location:</th><td>{{ selected_item.location }}</td></tr>
+        <tr><th style="text-align: left; padding-right: 10px;">Status:</th><td>{{ selected_item.status|default:"N/A" }}</td></tr>
+        <!-- Add any additional fields here -->
+    </table>
+
+    <!-- Edit button -->
+    <div style="margin-top: 15px;">
+        <a href="" 
+           style="padding:8px 14px; background:#28a745; color:white; text-decoration:none; border-radius:5px;">
+           Edit Item
+        </a>
+    </div>
+
+    {% else %}
+    <p>Select an inventory item above to see details here.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Action Logs</h2>
+<pre style="background:#222; color:#eee; padding:10px; height:400px; overflow-y:scroll;">
+{% for line in logs %}
+{{ line }}
+{% empty %}
+No logs found.
+{% endfor %}
+</pre>
+{% endblock %}
